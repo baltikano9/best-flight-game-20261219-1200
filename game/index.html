@@ -3,17 +3,88 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Block Dodger</title>
-<style>
-  html, body { margin: 0; height: 100%; overflow: hidden; background: #11141b; }
-  #game { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
-  /* Read aloud, never shown: the status line screen readers announce. */
-  #status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-</style>
+<title>Skylark Courier</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<canvas id="game" aria-label="Block Dodger: move the paddle left and right to dodge falling blocks and catch coins"></canvas>
-<p id="status" role="status" aria-live="polite"></p>
-<script type="module" src="./src/main.js"></script>
+<canvas id="view" aria-label="Skylark Courier: chase view of a small propeller plane flying over an archipelago at dawn"></canvas>
+
+<div id="hud-buttons" hidden>
+  <button id="btn-pause" class="mini" type="button">Pause (P)</button>
+  <button id="btn-mute" class="mini" type="button">Sound on (M)</button>
+</div>
+
+<section id="title" class="screen">
+  <header class="title-head">
+    <h1>SKYLARK COURIER</h1>
+    <p class="tag">Dawn mail run over the Pinecrest archipelago</p>
+    <p class="how">Bank with the arrows, hold Shift for power, stay above the stall band, and put the mail on the strip.</p>
+  </header>
+  <aside class="side left card-panel">
+    <h2>Controls</h2>
+    <ul class="keys">
+      <li><b>Left/Right</b> or <b>A/D</b><span>bank / turn</span></li>
+      <li><b>Up/Down</b><span>climb / dive</span></li>
+      <li><b>Shift/Ctrl</b> or <b>W/S</b><span>throttle</span></li>
+      <li><b>Space</b><span>drop parcel</span></li>
+      <li><b>Mouse drag + wheel</b><span>steer / throttle</span></li>
+      <li><b>P</b> pause &middot; <b>M</b> mute</li>
+    </ul>
+  </aside>
+  <aside class="side right card-panel">
+    <h2>Sortie &middot; 3 legs</h2>
+    <button class="leg-btn" type="button" data-leg="1"><i>1</i><span>Ring Run<small>six glowing rings, in order</small></span></button>
+    <button class="leg-btn" type="button" data-leg="2"><i>2</i><span>Parcel Drop<small>release over the village target</small></span></button>
+    <button class="leg-btn" type="button" data-leg="3"><i>3</i><span>Home Strip<small>land aligned and gentle</small></span></button>
+    <p class="note">Fuel burns faster at full power. Trees and hard landings cost hull.</p>
+  </aside>
+  <div class="start-row"><button id="btn-start" class="big" type="button">Start sortie <kbd>Enter</kbd></button></div>
+</section>
+
+<section id="pause" class="screen center" hidden>
+  <div class="card-panel dialog">
+    <h2>Paused</h2>
+    <p>Take a breath. The sunrise will wait.</p>
+    <button id="btn-resume" class="big" type="button">Resume <kbd>P</kbd></button>
+  </div>
+</section>
+
+<section id="crash" class="screen center" hidden>
+  <div class="card-panel dialog crash">
+    <h2 id="crash-title">CRASH</h2>
+    <p id="crash-text"></p>
+    <p id="crash-stats" class="stats"></p>
+    <div class="row">
+      <button id="btn-retry" class="big" type="button">Retry leg <kbd>R</kbd></button>
+      <button id="btn-restart" class="alt" type="button">New sortie <kbd>N</kbd></button>
+    </div>
+    <p class="note">A retry restarts the leg and costs 150 points.</p>
+  </div>
+</section>
+
+<section id="debrief" class="screen" hidden>
+  <header class="deb-head">
+    <h1>SORTIE COMPLETE</h1>
+    <p class="tag">Mail delivered. Engine ticking as it cools.</p>
+  </header>
+  <div class="card-panel deb-panel">
+    <div class="deb-top"><div class="rank"><span>RANK</span><b id="deb-rank">A</b></div><div id="deb-cards" class="cards"></div></div>
+    <table class="parts"><tbody id="deb-parts"></tbody></table>
+    <div class="total"><span>TOTAL</span><b id="deb-total">0</b></div>
+    <p id="deb-stats" class="stats"></p>
+    <div class="row">
+      <button id="btn-again" class="big" type="button">Play again <kbd>R</kbd></button>
+      <button id="btn-menu" class="alt" type="button">Title <kbd>T</kbd></button>
+    </div>
+  </div>
+</section>
+
+<script src="src/world.js"></script>
+<script src="src/flight.js"></script>
+<script src="src/missions.js"></script>
+<script src="src/audio.js"></script>
+<script src="src/render.js"></script>
+<script src="src/hud.js"></script>
+<script src="src/main.js"></script>
 </body>
 </html>
